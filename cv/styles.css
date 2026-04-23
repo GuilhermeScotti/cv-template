@@ -1,0 +1,463 @@
+:root {
+  --page-bg: #f5f5f7;
+  --card-bg: #ffffff;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.08);
+  --text-main: #111827;
+  --text-muted: #4b5563;
+  --border-subtle: #e5e7eb;
+  --tag-bg: #f3f4f6;
+  --tag-text: #111827;
+  --tag-border: rgba(148, 163, 184, 0.6);
+  --radius-lg: 18px;
+  --radius-md: 10px;
+  --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.12);
+  --section-title-color: #6b7280;
+  --body-gradient-1: #e0f2fe;
+  --body-gradient-2: #e0e7ff;
+  --page-gradient-1: #eff6ff;
+  --page-gradient-2: #f9fafb;
+  --page-border: rgba(148, 163, 184, 0.35);
+  --experience-bg:
+    linear-gradient(120deg, rgba(248, 250, 252, 0.9), rgba(239, 246, 255, 0.95)), var(--card-bg);
+  --experience-border: rgba(148, 163, 184, 0.5);
+  --export-btn-border: rgba(37, 99, 235, 0.4);
+  --export-btn-bg: var(--accent-soft);
+  --export-btn-hover-bg: rgba(37, 99, 235, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page-bg: #0f172a;
+    --card-bg: #1e293b;
+    --accent: #60a5fa;
+    --accent-soft: rgba(96, 165, 250, 0.12);
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border-subtle: #334155;
+    --tag-bg: #334155;
+    --tag-text: #e2e8f0;
+    --tag-border: rgba(148, 163, 184, 0.35);
+    --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.35);
+    --section-title-color: #94a3b8;
+    --body-gradient-1: #1e3a5f;
+    --body-gradient-2: #1e1b4b;
+    --page-gradient-1: #1e293b;
+    --page-gradient-2: #0f172a;
+    --page-border: rgba(148, 163, 184, 0.2);
+    --experience-bg:
+      linear-gradient(120deg, rgba(30, 41, 59, 0.95), rgba(30, 41, 59, 0.98)), var(--card-bg);
+    --experience-border: rgba(148, 163, 184, 0.25);
+    --export-btn-border: rgba(96, 165, 250, 0.5);
+    --export-btn-bg: var(--accent-soft);
+    --export-btn-hover-bg: rgba(96, 165, 250, 0.2);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'SF Pro Text',
+    'Segoe UI',
+    sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at top left, var(--body-gradient-1), transparent 55%),
+    radial-gradient(circle at bottom right, var(--body-gradient-2), transparent 55%), var(--page-bg);
+  padding: 32px 16px;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  background:
+    radial-gradient(circle at top left, var(--page-gradient-1), transparent 55%),
+    radial-gradient(circle at bottom right, var(--page-gradient-2), transparent 60%), var(--card-bg);
+  border-radius: 32px;
+  box-shadow: var(--shadow-soft);
+  padding: 32px 32px 28px;
+  border: 1px solid var(--page-border);
+}
+
+.export-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.export-controls--top {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.export-controls--bottom {
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.export-button {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--export-btn-border);
+  background: var(--export-btn-bg);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.1s ease;
+}
+
+.export-button:hover {
+  background: var(--export-btn-hover-bg);
+  box-shadow: 0 0 0 1px var(--export-btn-border);
+}
+
+.export-button:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.lang-selector {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.lang-selector a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.lang-selector a:hover {
+  text-decoration: underline;
+}
+
+.lang-selector__current {
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+@media (min-width: 960px) {
+  .page {
+    padding: 40px 44px 36px;
+  }
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+}
+
+.header-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.name {
+  font-size: 28px;
+  letter-spacing: 0.03em;
+  margin: 0;
+}
+
+.title {
+  margin: 2px 0 0;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.subtitle {
+  margin: 2px 0 0;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.header-meta {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.header-meta a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.header-meta a:hover {
+  text-decoration: underline;
+}
+
+.section {
+  margin-bottom: 20px;
+}
+
+.section--divided {
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.section-title {
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--section-title-color);
+  margin: 0 0 8px;
+}
+
+.summary {
+  margin: 0;
+}
+
+.tags {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tags li {
+  background: var(--tag-bg);
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 12px;
+  color: var(--tag-text);
+  border: 1px solid var(--tag-border);
+}
+
+.experience-item {
+  padding: 6px 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--experience-border);
+  background: var(--experience-bg);
+  margin-bottom: 8px;
+}
+
+.experience-item:last-of-type {
+  margin-bottom: 0;
+}
+
+.experience-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.experience-role {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.experience-company {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.experience-period {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Scope inline flow to the header only so other uses of these classes (e.g. experience-reference) keep block layout */
+.experience-header .experience-role,
+.experience-header .experience-company,
+.experience-header .experience-period {
+  display: inline;
+}
+
+.experience-header .experience-company::before,
+.experience-header .experience-period::before {
+  content: ' · ';
+  color: var(--text-muted);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.experience-context {
+  margin: 8px 0 2px;
+  font-size: 13px;
+}
+
+.experience-tech {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.experience-list {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+
+.experience-list li {
+  margin-bottom: 2px;
+}
+
+.experience-reference {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.education-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.education-list li {
+  display: block;
+}
+
+.education-main {
+  display: inline;
+}
+
+.education-institution::before,
+.education-meta::before {
+  content: '\00a0- ';
+}
+
+.education-degree {
+  font-weight: 500;
+}
+
+.education-institution {
+  color: var(--text-muted);
+}
+
+.education-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.languages {
+  margin: 0;
+  font-size: 13px;
+}
+
+.language-name {
+  font-weight: 500;
+}
+
+.language-detail {
+  color: var(--text-muted);
+}
+
+@page {
+  margin: 12.7mm;
+}
+
+@media print {
+  /* Preserve PDF copy-paste integrity: no hyphenation, no letter/word spacing that splits glyph runs */
+  /* Force Arial to stabilize PDF text-run encoding — system-ui fonts vary in how Chrome serializes glyphs */
+  * {
+    hyphens: none !important;
+    -webkit-hyphens: none !important;
+    -ms-hyphens: none !important;
+    letter-spacing: normal !important;
+    font-feature-settings: normal !important;
+    font-variant: normal !important;
+    font-kerning: none !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+  }
+
+  /* Force light theme for print/PDF: ATS-friendly, readable, no dark backgrounds */
+  :root {
+    --page-bg: #ffffff;
+    --card-bg: #ffffff;
+    --text-main: #111827;
+    --text-muted: #4b5563;
+    --border-subtle: #e5e7eb;
+    --tag-bg: #f3f4f6;
+    --tag-text: #111827;
+    --tag-border: #d1d5db;
+    --section-title-color: #6b7280;
+    --body-gradient-1: #ffffff;
+    --body-gradient-2: #ffffff;
+    --page-gradient-1: #ffffff;
+    --page-gradient-2: #ffffff;
+    --page-border: #e5e7eb;
+    --experience-bg: #ffffff;
+    --experience-border: #e5e7eb;
+  }
+
+  body {
+    background: #ffffff;
+    padding: 0;
+    color: #111827;
+  }
+
+  .page {
+    background: #ffffff;
+    box-shadow: none;
+    border-radius: 0;
+    border: none;
+    max-width: 100%;
+    padding: 16px 24px;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .tags li {
+    border-color: #d1d5db;
+    background: #f3f4f6;
+    color: #111827;
+  }
+
+  /* Invisible comma separators for ATS text extraction in PDF only */
+  .tags li:not(:last-child)::after {
+    content: ', ';
+    color: transparent;
+  }
+
+  .export-controls {
+    display: none;
+  }
+
+  .section-title {
+    text-transform: uppercase;
+    letter-spacing: 0;
+  }
+}
